@@ -32,5 +32,6 @@ func main() {
 
 	reader := bufio.NewReader(file)
 
+	println("Pointer to reader: ", reader)
 	src.Entryfns[daynum](reader)
 }
