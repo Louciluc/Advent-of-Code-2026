@@ -26,6 +26,7 @@ func main() {
 	file, err := os.Open(daystr)
 	if err != nil {
 		println("Error reading file: ", err)
+		println("If no file exists, add a txt file with the name ?.txt in ./input/, where ? is the number of the day. Multiple digits only when necessary")
 		panic(err)
 	}
 	defer file.Close()
