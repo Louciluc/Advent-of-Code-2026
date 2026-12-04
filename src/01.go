@@ -11,7 +11,7 @@ func init() {
 	Entryfns[1] = Day01
 }
 
-const estimated_count int = 50
+const estimated_count int = 10
 
 func remove_zeros(S []int) (res []int) {
 	for _, value := range S {
@@ -26,7 +26,6 @@ func remove_zeros(S []int) (res []int) {
 func Day01(file *bufio.Reader) {
 	var table [estimated_count][]int
 	input := FileToInts(file)
-	print(input)
 	for _, in := range input {
 		found := false
 		for indx, list := range table {

@@ -15,17 +15,20 @@ func init() {
 
 func FileToInts(file *bufio.Reader) (output []int){
 	var err error = nil
-	for i:=0; err != nil; i++ {
-		line, isPrefix, e := file.ReadLine()
-		if !isPrefix || e != nil{
-			println("Error, while reading a file: ", e)
-			panic(err)
+	for i:=0; err == nil; i++ {
+		var line []byte
+		var isPrefix bool
+		line, isPrefix, err = file.ReadLine()
+		if isPrefix || err != nil{
+			println("EOF, or error, while reading a file: ", err.Error())
+			println("isPrefix: ", isPrefix)
+			println("Last read: ", line)
 		}
-		num, err := strconv.Atoi(string(line))
+		// println(line)
+		var num int
+		num, _ = strconv.Atoi(string(line))
 		output = append(output, num)
-		if err != nil {
-			println("End of file, or error: ", err)
-		}
 	}
+	println("\n")
 	return
 }
