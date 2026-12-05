@@ -62,8 +62,7 @@ func sum(actions []func(int)int) (sum int) {
 		}
 	}
 	slices.Sort(allnums)
-	allnums = slices.Compact(allnums)
-	for _, val := range allnums {
+	for _, val := range slices.Compact(allnums) {
 		sum += val
 	}
 	return
@@ -82,7 +81,6 @@ func sumrecurse2(actions []func(int)int, startingvalue int) () {
 	for _, action := range actions {
 		sum1 := action(startingvalue)
 		if slices.Contains(allnumspart2, sum1) {
-			// Nothing happened, so this case will be handled somewhere alese
 			continue
 		}
 		if len(strconv.Itoa(sum1)) <= 4{
@@ -94,7 +92,7 @@ func sumrecurse2(actions []func(int)int, startingvalue int) () {
 }
 func multiplyFunc(str string) (fun func(int) int) {
 	//println(btn, "contains *")
-	numstr := strings.Map(func(c rune) rune { if c == '*' {return -1} else {return c}}, str)
+	numstr := strings.TrimPrefix(str, "*")
 	num, err:= strconv.Atoi(numstr)
 	if err != nil { panic(err) }
 	return func(v int) int {
@@ -104,7 +102,7 @@ func multiplyFunc(str string) (fun func(int) int) {
 
 func divideFunc(str string) (func(int) int) {
 	//println(str, "contains /")
-	numstr := strings.Map(func(c rune) rune { if c == '/' {return -1} else {return c}}, str)
+	numstr := strings.TrimPrefix(str, "/")
 	num, err:= strconv.Atoi(numstr)
 	if err != nil { panic(err) }
 	return func(v int) int {
