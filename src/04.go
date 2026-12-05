@@ -70,7 +70,7 @@ func patternWorksQM(pattern[]byte, line []byte) (newpattern []byte, wrongpos []i
 				repeat = true
 				break
 			}
-			if newpattern[i%len(pattern)] ^ char != 0 {
+			if newpattern[i%len(pattern)] != char {
 				// mismatch
 				//println("-mismatch at ", i+1, ", String: ", string(line), ", Pattern: ", string(newpattern))
 				wrongpos = append(wrongpos, i)
