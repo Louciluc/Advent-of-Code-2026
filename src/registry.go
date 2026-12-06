@@ -32,3 +32,12 @@ func FileToInts(file *bufio.Reader) (output []int){
 	println("\n")
 	return
 }
+
+func FileToStrings(file *bufio.Reader) (output []string) {
+	line, _, err := file.ReadLine()
+	for ; err == nil; {
+		output = append(output, string(line))
+		line, _, err = file.ReadLine()
+	}
+	return
+}
