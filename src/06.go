@@ -54,26 +54,7 @@ func addConnection(sourceLight *light, otherLight *light) {
 	}
 }
 
-func getDistance(thisLight *light, doneLights []*light) (minDist int){
-	println("Depth:", len(doneLights))
-	if len(thisLight.connections) < 4 {
-		return 1
-	}
-	if thisLight.distance > 0 {
-		return thisLight.distance
-	}
-	for i := range thisLight.connections {
-		if slices.Contains(doneLights, thisLight.connections[i]) { continue }
-		otherDist := getDistance(thisLight.connections[i], append(doneLights, thisLight))
-		if minDist == 0 && otherDist > 0 {
-			minDist = otherDist
-			continue
-		} else if minDist > otherDist {
-			minDist = otherDist
-			continue
-		}
-	}
-	return
+func setDistances(thisLight *light) (minDist int){
 }
 
 func removeEmpty(in []light) (out []light){
